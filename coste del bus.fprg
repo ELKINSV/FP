@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="coste del bus"/>
+        <attribute name="authors" value="Usuario"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-05-07 07:30:59 p.&#8239;m."/>
+        <attribute name="created" value="VXN1YXJpbztESUVHT1NPVE87MjAyNi0wNS0wNzswNjo0MDo1OCBwLuKAr20uOzExMTEz"/>
+        <attribute name="edited" value="VXN1YXJpbztESUVHT1NPVE87MjAyNi0wNS0wNzswNzozMDo1OSBwLuKAr20uOzE7MTEyMjI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Pasajero, Preciopasaje, Preciototal" type="Real" array="False" size=""/>
+            <output expression="&quot;introduce la cantidad de pasajeros&quot;" newline="True"/>
+            <input variable="Pasajero"/>
+            <if expression="Pasajero&gt;=100">
+                <then>
+                    <assign variable="Preciopasaje" expression="65000"/>
+                </then>
+                <else>
+                    <if expression="Pasajero&gt;= 50 and  Pasajero&lt;=99">
+                        <then>
+                            <assign variable="Preciopasaje" expression="70000"/>
+                        </then>
+                        <else>
+                            <if expression="Pasajero&gt;=30 and Pasajero&lt;=49">
+                                <then>
+                                    <assign variable="Preciopasaje" expression="95000"/>
+                                </then>
+                                <else>
+                                    <if expression="Pasajero&lt;=30">
+                                        <then>
+                                            <assign variable="Preciopasaje" expression="8000"/>
+                                        </then>
+                                        <else/>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <assign variable="Preciototal" expression="Pasajero*Preciopasaje"/>
+            <output expression="&quot;El coste total seria &quot; &amp; Preciototal" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
